@@ -43,13 +43,15 @@ Not available yet: writing structures and multidimensional arrays, connections s
 
 The automated tests connect to the demo server and to a server built on a different implementation. The end-to-end test runs against the packaged app on Linux, macOS (Apple silicon) and Windows (installed with the installer). For the Microsoft Store package, only installing, starting, copying settings and connecting are tested.
 
+In addition, 1.2.0 was checked by hand on Linux against five servers built by others: Eclipse Milo, Microsoft OPC PLC, open62541, asyncua (Python) and async-opcua (Rust). The checks covered encryption, signing in with a user certificate, watching values, and recovering from a cut connection and a server restart, plus writing, history and alarms on the servers that support them.
+
 The following have not been tested:
 
 - Real PLCs and commercial OPC UA servers
 - Intel Macs
-- Connections that use elliptic curve cryptography (ECC)
-- Shelving alarms and reading modified values (the demo server does not support them)
-- Servers with tens of thousands of nodes, and running for several days
+- Connections that use elliptic curve cryptography (ECC) on Windows and macOS (on Linux, the NIST and Brainpool curves work with Eclipse Milo, for user certificates too; Curve25519 and Curve448 are not supported)
+- Reading modified values (none of the servers above support it)
+- Watching tens of thousands of nodes at once, and running for several days
 
 ## Security
 
