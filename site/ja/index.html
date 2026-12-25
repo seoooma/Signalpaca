@@ -30,13 +30,23 @@
 </div>
 </div></header>
 <main class="wrap">
-<img class="shot" src="../watch.ja.webp" width="2880" height="1800" alt="監視の画面。サーバーのツリー、監視中の値、その推移が並ぶ">
+<img class="shot" src="../watch.ja.webp" width="2880" height="1800" alt="監視の画面。サーバーのツリー、監視中の値、温度や工程の状態、カメラの画像の推移が並ぶ">
+<section class="move">
+<h2>書き込みから、アラームの確認まで</h2>
+<p>今の値と新しい値を見比べてから書き込みます。上限を超えるとアラームが出て、一覧から確認できます。</p>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../write.ja.still.webp"><img src="../write.ja.gif" width="1400" height="875" loading="lazy" alt="設定温度を85に書き込むと、温度が上がってアラームが出る。イベントの一覧で確認する"></picture>
+</section>
+<section class="move">
+<h2>過去の推移を、なぞって拡大</h2>
+<p>今届いている値とサーバーの記録を、1つのトレンドに重ねます。工程の状態のような文字列も、カメラの画像も、同じ時間軸に並びます。</p>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../trend.ja.still.webp"><img src="../trend.ja.gif" width="1400" height="875" loading="lazy" alt="1時間のトレンドをなぞって拡大し、工程の状態とカメラの画像を見る"></picture>
+</section>
 <h2>できること</h2>
 <dl class="can">
-<div><dt>監視</dt><dd>値の変化をそのまま表示します。推移は変数ごとに分かれ、サーバーが持つ単位と正常範囲も出ます。</dd></div>
-<div><dt>書き込み</dt><dd>書く前に、今の値と新しい値を見比べられます。</dd></div>
-<div><dt>アラーム</dt><dd>確認、コメント、保留ができ、アラームの前後の履歴へ移れます。</dd></div>
-<div><dt>履歴</dt><dd>記録された値や集計した値をグラフにし、なぞって拡大し、CSVに書き出せます。</dd></div>
+<div><dt>監視</dt><dd>値の変化を、サーバーが持つ単位と正常範囲と一緒に表示します。リストを分け、列ごとに絞り込めます。</dd></div>
+<div><dt>書き込み</dt><dd>数値、文字列、配列を書き込めます。操作は、日時とユーザーと一緒に記録に残ります。</dd></div>
+<div><dt>アラーム</dt><dd>イベントと一緒に1つの表に並びます。確認、コメント、保留ができ、前後の履歴へ移れます。</dd></div>
+<div><dt>履歴</dt><dd>日時を指定して、記録された値や集計した値を見られます。監視していない変数も開け、CSVに書き出せます。</dd></div>
 </dl>
 </main>
 <footer><div class="wrap"><img src="../icon.png" alt=""><a href="https://github.com/seoooma/Signalpaca/blob/main/docs/install-windows.ja.md">入れ方</a><a href="https://github.com/seoooma/Signalpaca">GitHub</a></div></footer>

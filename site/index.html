@@ -30,13 +30,23 @@
 </div>
 </div></header>
 <main class="wrap">
-<img class="shot" src="watch.webp" width="2880" height="1800" alt="The Watch view: a server tree, watched values and their trends">
+<img class="shot" src="watch.webp" width="2880" height="1800" alt="The Watch view: a server tree, watched values, and trends of temperature, station state and camera images">
+<section class="move">
+<h2>From a write to an alarm</h2>
+<p>Compare the current and new values before you write. When a value passes its limit, an alarm appears and you acknowledge it from the list.</p>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="write.still.webp"><img src="write.gif" width="1400" height="875" loading="lazy" alt="Writing 85 as the target temperature raises the temperature and an alarm, which is then acknowledged in the event list"></picture>
+</section>
+<section class="move">
+<h2>Drag to zoom in on the past</h2>
+<p>One trend overlays the values arriving now and the server's records. Text such as a station state, and camera images, share the same time axis.</p>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="trend.still.webp"><img src="trend.gif" width="1400" height="875" loading="lazy" alt="Dragging over a one-hour trend zooms in on it, showing the station state and camera images"></picture>
+</section>
 <h2>What it does</h2>
 <dl class="can">
-<div><dt>Watch</dt><dd>Values update as they change. Each variable has its own trend, with units and normal ranges from the server.</dd></div>
-<div><dt>Write safely</dt><dd>See the current and new values before you write.</dd></div>
-<div><dt>Handle alarms</dt><dd>Acknowledge, comment and shelve, then jump to the history around an alarm.</dd></div>
-<div><dt>Look back</dt><dd>Chart raw or aggregated history, drag to zoom, and export to CSV.</dd></div>
+<div><dt>Watch</dt><dd>Values update as they change, with units and normal ranges from the server. Split them into lists and filter by column.</dd></div>
+<div><dt>Write</dt><dd>Write numbers, text and arrays. Each write is logged with the time and the user.</dd></div>
+<div><dt>Handle alarms</dt><dd>Alarms and events share one table. Acknowledge, comment and shelve, then jump to the history around an alarm.</dd></div>
+<div><dt>Look back</dt><dd>Choose dates to see raw or aggregate values, even for variables you are not watching, and export them to CSV.</dd></div>
 </dl>
 </main>
 <footer><div class="wrap"><img src="icon.png" alt=""><a href="https://github.com/seoooma/Signalpaca/blob/main/docs/install-windows.md">How to install</a><a href="https://github.com/seoooma/Signalpaca">GitHub</a></div></footer>
