@@ -10,16 +10,14 @@ Signalpaca is a desktop OPC UA client for watching and writing values, handling 
 
 ## Install
 
-The first version is not available yet. It will be for Windows only.
-
-When it is out, download the installer or the ZIP from [Releases](https://github.com/seoooma/signalpaca/releases). These files are not signed, so Windows shows a warning the first time. See [how to install](docs/install-windows.md).
+Windows only for now. Download the installer or the ZIP from [Releases](https://github.com/seoooma/signalpaca/releases). These files are not signed, so Windows shows a warning the first time. See [how to install](docs/install-windows.md).
 
 ## Features
 
 | Area | What it does |
 |---|---|
 | Connection | opc.tcp and opc.https, signing and encryption, anonymous, password and certificate (PEM / DER / PFX) authentication, switching users while connected, endpoint and server discovery, several servers at once, automatic reconnection |
-| Browsing | Address space tree, attributes and references, node search, namespace highlighting, image display, export to NodeSet2 XML |
+| Browsing | Address space tree, attributes and references, current alarms and the recent trend of the selected node, node search, namespace highlighting, image display, export to NodeSet2 XML |
 | Watching | Updates by subscription, trends with a separate axis for each variable, alarm marks and drag to zoom, engineering units and normal ranges published by the server, keyboard and right-click actions, undo for removed variables, several watch lists with sorting, grouping and an update interval for each variable |
 | Recording | Continuous recording as CSV or in a format that can later be replayed as a server, snapshots ([format](docs/recording-format.md)) |
 | Operation | Writing scalars and one-dimensional arrays, calling methods |
