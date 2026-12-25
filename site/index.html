@@ -1,7 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
+<head>
 <meta charset="UTF-8">
-<title>Signalpaca</title>
-<meta http-equiv="refresh" content="0; url=try/">
-<a href="try/">Try Signalpaca in your browser</a>
+<title>Signalpaca: OPC UA client</title>
+<meta name="description" content="A desktop OPC UA client for watching and writing values, handling alarms and viewing history.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Signalpaca">
+<meta property="og:description" content="A desktop OPC UA client for watching and writing values, handling alarms and viewing history.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://seoooma.github.io/Signalpaca/">
+<meta property="og:image" content="https://seoooma.github.io/Signalpaca/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://seoooma.github.io/Signalpaca/">
+<link rel="alternate" hreflang="ja" href="https://seoooma.github.io/Signalpaca/ja/">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<nav><a href="https://github.com/seoooma/Signalpaca">GitHub</a><a href="ja/" lang="ja">日本語</a></nav>
+<div class="hero">
+<div>
+<h1>Signalpaca</h1>
+<p class="lead">A desktop OPC UA client for watching and writing values, handling alarms and viewing history.</p>
+<div class="go"><a href="try/">Try it in your browser</a><a href="https://github.com/seoooma/Signalpaca/releases">Download for Windows</a></div>
+<p class="note">The browser version uses a sample server and sample values. The app runs on 64-bit Windows 10 and 11.</p>
+</div>
+<img src="mascot.webp" width="880" height="880" alt="An alpaca in sunglasses">
+</div>
+</div></header>
+<main class="wrap">
+<img class="shot" src="watch.webp" width="2880" height="1800" alt="The Watch view: a server tree, watched values and their trends">
+<h2>What it does</h2>
+<dl class="can">
+<div><dt>Watch</dt><dd>Values update as they change. Each variable has its own trend, with units and normal ranges from the server.</dd></div>
+<div><dt>Write safely</dt><dd>See the current and new values before you write.</dd></div>
+<div><dt>Handle alarms</dt><dd>Acknowledge, comment and shelve, then jump to the history around an alarm.</dd></div>
+<div><dt>Look back</dt><dd>Chart raw or aggregated history, drag to zoom, and export to CSV.</dd></div>
+</dl>
+</main>
+<footer><div class="wrap"><img src="icon.png" alt=""><a href="https://github.com/seoooma/Signalpaca/blob/main/docs/install-windows.md">How to install</a><a href="https://github.com/seoooma/Signalpaca">GitHub</a></div></footer>
+</body>
 </html>
