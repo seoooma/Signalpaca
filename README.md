@@ -1,0 +1,66 @@
+# Signalpaca
+
+English | [日本語](README.ja.md)
+
+Signalpaca is a desktop OPC UA client for watching and writing values, handling alarms and viewing history. The app is in English by default; you can switch to Japanese in Settings.
+
+![The Watch view](docs/images/watch.png)
+
+## Install
+
+The first version is not available yet. It will be for Windows only.
+
+When it is out, download the installer or the ZIP from [Releases](https://github.com/seoooma/signalpaca/releases). These files are not signed, so Windows shows a warning the first time. See [how to install](docs/install-windows.md).
+
+## Features
+
+| Area | What it does |
+|---|---|
+| Connection | opc.tcp and opc.https, signing and encryption, anonymous, password and certificate (PEM / DER / PFX) authentication, switching users while connected, endpoint and server discovery, several servers at once, automatic reconnection |
+| Browsing | Address space tree, attributes and references, node search, namespace highlighting, image display, export to NodeSet2 XML |
+| Watching | Updates by subscription, trends with a separate axis for each variable, alarm marks and drag to zoom, engineering units and normal ranges published by the server, keyboard and right-click actions, undo for removed variables, several watch lists with sorting, grouping and an update interval for each variable |
+| Recording | Continuous recording as CSV or in a format that can later be replayed as a server, snapshots ([format](docs/recording-format.md)) |
+| Operation | Writing scalars and one-dimensional arrays, calling methods |
+| Events | Event and alarm lists, acknowledge, confirm, comment and shelve, extra fields, past events |
+| History | Raw, aggregated and modified values as a chart (drag to zoom), a table or CSV, including the time around an alarm |
+| Administration | Server diagnostics, performance tests, certificate management, replacing server certificates (GDS push) |
+| Helpers | Search nodes and actions with Ctrl+K (start with `>` for actions only), a list of keyboard shortcuts, display size |
+
+Not available yet: writing structures and multidimensional arrays, connections started by the server (reverse connect), editing history, a server that replays recordings, MQTT and Modbus.
+
+## What has and has not been tested
+
+The automated tests connect to the demo server and to a server built on a different implementation. The end-to-end test runs against the packaged app on Linux, macOS (Apple silicon) and Windows (installed with the installer). For the Microsoft Store package, only installing, starting, copying settings and connecting are tested.
+
+The following have not been tested:
+
+- Real PLCs and commercial OPC UA servers
+- Intel Macs
+- Connections that use elliptic curve cryptography (ECC)
+- Shelving alarms and reading modified history (the demo server does not support them)
+- Servers with tens of thousands of nodes, and running for several days
+
+## Security
+
+- When you connect to a server for the first time, Signalpaca shows the fingerprint of its certificate and asks you to check it. An HTTPS connection is refused if the host name in the certificate differs from the address.
+- Passwords are protected with the encryption provided by the operating system. Where that is not available they are not saved, and Signalpaca asks for them each time it starts.
+- Writes, method calls, alarm actions and changes to trust are recorded in `audit-YYYY-MM.jsonl` with the time, the OS user, the server user and the target. If the record cannot be written, the action is not carried out. Method arguments and written values are recorded too, so take care with confidential values.
+- Signalpaca sends no usage data. It communicates only with the servers you specify. If the `HTTPS_PROXY` environment variable is set, opc.https uses it, so add internal servers to `NO_PROXY`.
+- The interface runs in a sandbox and can reach files and the network only through a fixed set of operations.
+
+Settings, certificates and logs are stored here:
+
+| OS | Location |
+|---|---|
+| Windows | `%APPDATA%\Signalpaca` |
+| Windows (Microsoft Store) | `%LOCALAPPDATA%\Packages\<package name>\LocalState\Signalpaca` |
+
+Uninstalling the Microsoft Store version also deletes its settings, certificates and audit log. The first time it starts, it copies them from the installer version if there is one. After that the two are separate.
+
+Each time connection settings or watch lists are saved, the previous contents are kept in a `.bak` file. If a file turns out to be damaged at startup, Signalpaca restores it from there and says so in the log. The damaged file is kept as `.broken-` followed by the time. The first start of a new version copies the existing settings to `backups`.
+
+## Questions and problems
+
+Write them in [Issues](https://github.com/seoooma/signalpaca/issues). Issues are public, so do not include server addresses, passwords or values from your plant.
+
+[Privacy policy](docs/privacy.md) · [Bundled software](THIRD_PARTY_NOTICES.md)
