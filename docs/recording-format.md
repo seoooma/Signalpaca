@@ -23,7 +23,7 @@ A value is the JSON encoding (Compact) of a DataValue defined in OPC UA Part 6. 
 
 ## Node structure (`nodeSet`)
 
-This is a NodeSet2 XML string. It contains the recorded variables, the hierarchy leading to them, their properties, and type definitions that are not part of the standard.
+This is a NodeSet2 XML string. Recordings of the sample data do not have it (their `protocol` is `sample`). It contains the recorded variables, the hierarchy leading to them, their properties, and type definitions that are not part of the standard.
 
 Namespace indexes in `node` lines and in values refer to the order of `namespaces`. Indexes inside `nodeSet` follow `NamespaceUris` in the XML. The two can differ, so match them by URI.
 

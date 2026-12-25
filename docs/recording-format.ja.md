@@ -23,7 +23,7 @@ OPC UA の仕様 (Part 6) が定める DataValue の JSON 表現 (Compact) で�
 
 ## ノードの構造 (`nodeSet`)
 
-NodeSet2 XML の文字列です。記録した変数、そこに至る階層、プロパティ、標準にない型定義を含みます。
+NodeSet2 XML の文字列です。「見本で試す」の記録には付きません (`protocol` は `sample`)。記録した変数、そこに至る階層、プロパティ、標準にない型定義を含みます。
 
 `node` と値の中の名前空間番号は、`namespaces` の並びを指します。`nodeSet` の中の番号は、XML の `NamespaceUris` に従います。両者は一致しないことがあるので、URI で対応付けてください。
 

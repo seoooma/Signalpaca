@@ -24,7 +24,7 @@ Windows only for now. Download the installer or the ZIP from [Releases](https://
 | Events | Event and alarm lists, acknowledge, confirm, comment and shelve, extra fields, past events |
 | History | Raw, aggregated and modified values as a chart (drag to zoom), a table or CSV, including the time around an alarm |
 | Administration | Server diagnostics, performance tests, certificate management, replacing server certificates (GDS push) |
-| Helpers | Search nodes and actions with Ctrl+K (start with `>` for actions only), a list of keyboard shortcuts, display size |
+| Helpers | Search nodes and actions with Ctrl+K (start with `>` for actions only), a list of keyboard shortcuts, display size, a notice when a new version is out |
 
 Not available yet: writing structures and multidimensional arrays, connections started by the server (reverse connect), editing history, a server that replays recordings, MQTT and Modbus.
 
@@ -45,7 +45,7 @@ The following have not been tested:
 - When you connect to a server for the first time, Signalpaca shows the fingerprint of its certificate and asks you to check it. An HTTPS connection is refused if the host name in the certificate differs from the address.
 - Passwords are protected with the encryption provided by the operating system. Where that is not available they are not saved, and Signalpaca asks for them each time it starts.
 - Writes, method calls, alarm actions and changes to trust are recorded in `audit-YYYY-MM.jsonl` with the time, the OS user, the server user and the target. If the record cannot be written, the action is not carried out. Method arguments and written values are recorded too, so take care with confidential values.
-- Signalpaca sends no usage data. It communicates only with the servers you specify. If the `HTTPS_PROXY` environment variable is set, opc.https uses it, so add internal servers to `NO_PROXY`.
+- Signalpaca sends no usage data. It communicates only with the servers you specify and, to look for new versions, with GitHub. It asks GitHub at startup and then once a day. It does not send connections, settings, or the version you use, though GitHub sees your IP address. You can turn this off under New versions in Settings. The Microsoft Store version does not ask. If the `HTTPS_PROXY` environment variable is set, opc.https uses it, so add internal servers to `NO_PROXY`.
 - The interface runs in a sandbox and can reach files and the network only through a fixed set of operations.
 
 Settings, certificates and logs are stored here:
