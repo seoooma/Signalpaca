@@ -6,6 +6,8 @@ Signalpaca is a desktop OPC UA client for watching and writing values, handling 
 
 ![The Watch view](docs/images/watch.png)
 
+**[Try it in your browser](https://seoooma.github.io/Signalpaca/try/)** with a sample server and sample values. Nothing to install, and it does not connect to real servers.
+
 ## Install
 
 The first version is not available yet. It will be for Windows only.
