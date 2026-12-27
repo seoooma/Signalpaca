@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Signalpaca: OPC UA client</title>
-<meta name="description" content="A desktop OPC UA client for watching and writing values, handling alarms and viewing history.">
+<title>Signalpaca: OPC UA and MQTT client</title>
+<meta name="description" content="A desktop OPC UA and MQTT client for watching and writing values, handling alarms and viewing history.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:title" content="Signalpaca">
-<meta property="og:description" content="A desktop OPC UA client for watching and writing values, handling alarms and viewing history.">
+<meta property="og:description" content="A desktop OPC UA and MQTT client for watching and writing values, handling alarms and viewing history.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://seoooma.github.io/Signalpaca/">
 <meta property="og:image" content="https://seoooma.github.io/Signalpaca/share.png">
@@ -22,15 +22,15 @@
 <div class="hero">
 <div>
 <h1>Signalpaca</h1>
-<p class="lead">A desktop OPC UA client for watching and writing values, handling alarms and viewing history.</p>
+<p class="lead">A desktop OPC UA and MQTT client for watching and writing values, handling alarms and viewing history.</p>
 <div class="go"><a href="try/">Try it in your browser</a><a href="https://github.com/seoooma/Signalpaca/releases">Download for Windows</a></div>
-<p class="note">The browser version uses a sample server and sample values. The app runs on 64-bit Windows 10 and 11.</p>
+<p class="note">The browser version uses a sample server, a sample MQTT broker and sample values. The app runs on 64-bit Windows 10 and 11.</p>
 </div>
 <img src="mascot.webp" width="880" height="880" alt="An alpaca in sunglasses">
 </div>
 </div></header>
 <main class="wrap">
-<img class="shot" src="watch.webp" width="2880" height="1800" alt="The Watch view: a server tree, watched values, and trends of temperature, station state and camera images">
+<img class="shot" src="watch.webp" width="2880" height="1800" alt="The Watch view: a server tree, watched values, and trends of OPC UA and MQTT temperatures, station state and camera images">
 <section class="move">
 <h2>From a write to an alarm</h2>
 <p>Compare the current and new values before you write. When a value passes its limit, an alarm appears and you acknowledge it from the list.</p>
@@ -43,8 +43,9 @@
 </section>
 <h2>What it does</h2>
 <dl class="can">
+<div><dt>Connect</dt><dd>OPC UA servers and MQTT brokers, with Sparkplug B. Their values share one table and one trend.</dd></div>
 <div><dt>Watch</dt><dd>Values update as they change, with units and normal ranges from the server. Split them into lists and filter by column.</dd></div>
-<div><dt>Write</dt><dd>Write numbers, text and arrays. Each write is logged with the time and the user.</dd></div>
+<div><dt>Write</dt><dd>Write numbers, text, arrays and structures, and publish MQTT messages. Each write is logged with the time and the user.</dd></div>
 <div><dt>Handle alarms</dt><dd>Alarms and events share one table. Acknowledge, comment and shelve, then jump to the history around an alarm.</dd></div>
 <div><dt>Look back</dt><dd>Choose dates to see raw or aggregate values, even for variables you are not watching, and export them to CSV.</dd></div>
 </dl>
